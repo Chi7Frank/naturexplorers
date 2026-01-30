@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0"
+    />
+    <title>Nature Explorers - Biology for Kids</title>
+    <meta name="theme-color" content="#4CAF50" />
+    <meta
+      name="description"
+      content="A fun, safe biology learning platform for children ages 5-10"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Comic+Neue:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Main App Container -->
+    <div class="app-container" data-app-state="home">
+      <!-- Top Navigation - Silent UI -->
+      <header class="main-header" role="banner">
+        <div class="header-content">
+          <h1 class="logo">
+            <i class="fas fa-leaf" aria-hidden="true"></i>
+            <span>Nature Explorers</span>
+          </h1>
+          <div class="header-controls">
+            <button
+              class="icon-btn help-btn"
+              id="globalHelpBtn"
+              aria-label="Get help on this page"
+            >
+              <i class="fas fa-question-circle" aria-hidden="true"></i>
+              <span class="sr-only">Help</span>
+            </button>
+            <button
+              class="icon-btn sound-btn"
+              id="soundToggle"
+              aria-label="Turn sound on and off"
+            >
+              <i class="fas fa-volume-up" aria-hidden="true"></i>
+              <span class="sr-only">Sound</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="main-content" role="main">
+        <!-- Left Navigation Panel - Silent UI -->
+        <nav class="side-nav" role="navigation" aria-label="Main navigation">
+          <button class="nav-btn active" data-page="home" aria-current="page">
+            <i class="fas fa-home" aria-hidden="true"></i>
+            <span>Home</span>
+          </button>
+          <button class="nav-btn" data-page="animals">
+            <i class="fas fa-paw" aria-hidden="true"></i>
+            <span>Animals</span>
+          </button>
+          <button class="nav-btn" data-page="plants">
+            <i class="fas fa-seedling" aria-hidden="true"></i>
+            <span>Plants</span>
+          </button>
+          <button class="nav-btn" data-page="body">
+            <i class="fas fa-heart" aria-hidden="true"></i>
+            <span>My Body</span>
+          </button>
+          <button class="nav-btn" data-page="backpack">
+            <i class="fas fa-backpack" aria-hidden="true"></i>
+            <span>My Backpack</span>
+          </button>
+        </nav>
+
+        <!-- Central Content Panel -->
+        <div class="content-panel">
+          <!-- HOME PAGE (Default View) -->
+          <div class="page active" id="homePage" data-page="home">
+            <div class="page-header">
+              <h2>Welcome, Explorer!</h2>
+              <p>Choose something to learn about</p>
+            </div>
+
+            <!-- LEARNING CARD - Main TTS Target Area -->
+            <div
+              class="learning-card active"
+              id="welcomeCard"
+              data-card-id="welcome"
+            >
+              <div class="card-header">
+                <div class="tts-indicator">
+                  <i class="fas fa-volume-up pulse" aria-hidden="true"></i>
+                  <span>Listening Zone</span>
+                </div>
+                <h3 class="card-title">Let's Explore Nature!</h3>
+              </div>
+
+              <div class="card-content" data-tts-content="true">
+                <div class="mascot-avatar">
+                  <i
+                    class="fas fa-otter"
+                    aria-label="Oliver the Otter mascot"
+                  ></i>
+                </div>
+                <p class="lesson-text">
+                  Hello! I'm Oliver the Otter, your Nature Explorer guide! Did
+                  you know that trees breathe just like we do? They use their
+                  leaves to breathe in what we breathe out!
+                </p>
+                <div class="visual-aid">
+                  <div class="tree-animation">
+                    <div class="tree">
+                      <div class="leaves"></div>
+                      <div class="trunk"></div>
+                    </div>
+                    <div class="bubbles">
+                      <div class="bubble oxygen"></div>
+                      <div class="bubble carbon"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TTS Controls - Attached to THIS card only -->
+              <div class="card-controls">
+                <button
+                  class="read-btn primary-btn"
+                  onclick="app.tts.readCardContent('welcomeCard')"
+                  aria-label="Read this card to me"
+                >
+                  <i class="fas fa-play-circle" aria-hidden="true"></i>
+                  Read to Me
+                </button>
+                <div class="topic-buttons">
+                  <button
+                    class="topic-btn"
+                    onclick="app.navigation.loadPage('animals')"
+                  >
+                    <i class="fas fa-paw" aria-hidden="true"></i> Animals
+                  </button>
+                  <button
+                    class="topic-btn"
+                    onclick="app.navigation.loadPage('plants')"
+                  >
+                    <i class="fas fa-seedling" aria-hidden="true"></i> Plants
+                  </button>
+                </div>
+              </div>
+
+              <!-- Post-narration visual cue (hidden by default) -->
+              <div class="post-narration-cue" id="welcomeCue">
+                <div class="mascot-pointing">
+                  <i class="fas fa-otter" aria-hidden="true"></i>
+                  <i class="fas fa-hand-point-right" aria-hidden="true"></i>
+                </div>
+                <p>What would you like to explore next?</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ANIMALS PAGE (COMPLETED CONTENT) -->
+          <div class="page" id="animalsPage" data-page="animals">
+            <div class="page-header">
+              <h2>Animal Kingdom</h2>
+              <p>Discover amazing animals</p>
+            </div>
+
+            <!-- LEARNING CARD for Animals -->
+            <div class="learning-card" id="animalsCard" data-card-id="animals">
+              <div class="card-header">
+                <div class="tts-indicator">
+                  <i class="fas fa-volume-up" aria-hidden="true"></i>
+                  <span>Listening Zone</span>
+                </div>
+                <h3 class="card-title">Butterfly Life Cycle</h3>
+              </div>
+
+              <div class="card-content" data-tts-content="true">
+                <div class="life-cycle-demo">
+                  <div class="cycle-stage" data-stage="egg">
+                    <div class="stage-icon">🥚</div>
+                    <span class="stage-label">Egg</span>
+                  </div>
+                  <div class="arrow" aria-hidden="true">→</div>
+                  <div class="cycle-stage" data-stage="caterpillar">
+                    <div class="stage-icon">🐛</div>
+                    <span class="stage-label">Caterpillar</span>
+                  </div>
+                  <div class="arrow" aria-hidden="true">→</div>
+                  <div class="cycle-stage" data-stage="chrysalis">
+                    <div class="stage-icon">🦋</div>
+                    <span class="stage-label">Chrysalis</span>
+                  </div>
+                  <div class="arrow" aria-hidden="true">→</div>
+                  <div class="cycle-stage" data-stage="butterfly">
+                    <div class="stage-icon">🦋</div>
+                    <span class="stage-label">Butterfly</span>
+                  </div>
+                </div>
+                <p class="lesson-text">
+                  Butterflies start as tiny eggs, hatch into caterpillars, build
+                  a chrysalis, and then emerge as beautiful butterflies! This
+                  amazing change is called metamorphosis.
+                </p>
+              </div>
+
+              <div class="card-controls">
+                <button
+                  class="read-btn primary-btn"
+                  onclick="app.tts.readCardContent('animalsCard')"
+                  aria-label="Read about butterflies"
+                >
+                  <i class="fas fa-play-circle" aria-hidden="true"></i>
+                  Read to Me
+                </button>
+                <button
+                  class="quiz-btn secondary-btn"
+                  onclick="app.quiz.start('butterflyQuiz')"
+                >
+                  <i class="fas fa-gamepad" aria-hidden="true"></i>
+                  Play Quiz
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PLANTS PAGE (NEW CONTENT - Previously empty) -->
+          <div class="page" id="plantsPage" data-page="plants">
+            <div class="page-header">
+              <h2>Plant Park</h2>
+              <p>Discover how plants grow</p>
+            </div>
+
+            <!-- LEARNING CARD for Plants -->
+            <div class="learning-card" id="plantsCard" data-card-id="plants">
+              <div class="card-header">
+                <div class="tts-indicator">
+                  <i class="fas fa-volume-up" aria-hidden="true"></i>
+                  <span>Listening Zone</span>
+                </div>
+                <h3 class="card-title">Parts of a Plant</h3>
+              </div>
+
+              <div class="card-content" data-tts-content="true">
+                <div class="plant-diagram">
+                  <div class="plant-part" data-part="flower">🌸 Flower</div>
+                  <div class="plant-part" data-part="leaf">🍃 Leaves</div>
+                  <div class="plant-part" data-part="stem">🌱 Stem</div>
+                  <div class="plant-part" data-part="roots">🌿 Roots</div>
+                </div>
+                <p class="lesson-text">
+                  Plants have different parts that help them grow. Flowers make
+                  seeds, leaves catch sunlight, stems hold the plant up, and
+                  roots drink water. Plants use sunlight to make their own food!
+                </p>
+              </div>
+
+              <div class="card-controls">
+                <button
+                  class="read-btn primary-btn"
+                  onclick="app.tts.readCardContent('plantsCard')"
+                  aria-label="Read about plant parts"
+                >
+                  <i class="fas fa-play-circle" aria-hidden="true"></i>
+                  Read to Me
+                </button>
+                <button
+                  class="quiz-btn secondary-btn"
+                  onclick="app.quiz.start('plantQuiz')"
+                >
+                  <i class="fas fa-gamepad" aria-hidden="true"></i>
+                  Plant Quiz
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MY BODY PAGE (NEW CONTENT - Previously empty) -->
+          <div class="page" id="bodyPage" data-page="body">
+            <div class="page-header">
+              <h2>My Amazing Body</h2>
+              <p>Learn about your body</p>
+            </div>
+
+            <!-- LEARNING CARD for Body -->
+            <div class="learning-card" id="bodyCard" data-card-id="body">
+              <div class="card-header">
+                <div class="tts-indicator">
+                  <i class="fas fa-volume-up" aria-hidden="true"></i>
+                  <span>Listening Zone</span>
+                </div>
+                <h3 class="card-title">Your Five Senses</h3>
+              </div>
+
+              <div class="card-content" data-tts-content="true">
+                <div class="senses-grid">
+                  <div class="sense" data-sense="sight">👁️ Sight</div>
+                  <div class="sense" data-sense="hearing">👂 Hearing</div>
+                  <div class="sense" data-sense="smell">👃 Smell</div>
+                  <div class="sense" data-sense="taste">👅 Taste</div>
+                  <div class="sense" data-sense="touch">✋ Touch</div>
+                </div>
+                <p class="lesson-text">
+                  You have five senses that help you explore the world! Your
+                  eyes see colors, ears hear sounds, nose smells flowers, tongue
+                  tastes food, and skin feels textures. All senses work
+                  together!
+                </p>
+              </div>
+
+              <div class="card-controls">
+                <button
+                  class="read-btn primary-btn"
+                  onclick="app.tts.readCardContent('bodyCard')"
+                  aria-label="Read about your senses"
+                >
+                  <i class="fas fa-play-circle" aria-hidden="true"></i>
+                  Read to Me
+                </button>
+                <button
+                  class="quiz-btn secondary-btn"
+                  onclick="app.quiz.start('sensesQuiz')"
+                >
+                  <i class="fas fa-gamepad" aria-hidden="true"></i>
+                  Senses Quiz
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MY BACKPACK PAGE -->
+          <div class="page" id="backpackPage" data-page="backpack">
+            <div class="page-header">
+              <h2>My Backpack</h2>
+              <p>Your collected badges and stickers</p>
+            </div>
+
+            <div class="backpack-content">
+              <div class="backpack-intro">
+                <p>
+                  Great job exploring! Collect badges by learning new things.
+                </p>
+              </div>
+
+              <!-- Badge Collection - Silent UI -->
+              <div class="badge-grid">
+                <div class="badge earned" data-badge="nature-explorer">
+                  <div class="badge-icon">🌿</div>
+                  <span class="badge-name">Nature Explorer</span>
+                  <span class="badge-desc">Completed first lesson</span>
+                </div>
+                <div class="badge locked">
+                  <div class="badge-icon">🦋</div>
+                  <span class="badge-name">Butterfly Buddy</span>
+                  <span class="badge-desc">Complete butterfly quiz</span>
+                </div>
+                <div class="badge locked">
+                  <div class="badge-icon">🌱</div>
+                  <span class="badge-name">Plant Pro</span>
+                  <span class="badge-desc">Learn about plants</span>
+                </div>
+                <div class="badge locked">
+                  <div class="badge-icon">👁️</div>
+                  <span class="badge-name">Sense Detective</span>
+                  <span class="badge-desc">Discover all five senses</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUIZ CONTAINER (Shared across all pages) -->
+          <div class="quiz-container" id="quizContainer" data-state="hidden">
+            <div class="quiz-header">
+              <h4 id="quizTitle">Can you put the stages in order?</h4>
+              <p class="quiz-instruction" id="quizInstruction">
+                Drag and drop to arrange the life cycle
+              </p>
+            </div>
+            <div class="quiz-content" id="quizContent">
+              <!-- Quiz content populated by JavaScript -->
+            </div>
+            <div class="quiz-feedback" id="quizFeedback">
+              <div class="mascot-feedback">
+                <i class="fas fa-otter" aria-hidden="true"></i>
+                <p class="feedback-text" id="feedbackText"></p>
+              </div>
+              <button class="close-quiz-btn" onclick="app.quiz.close()">
+                Back to Learning
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- End content-panel -->
+      </main>
+
+      <!-- Footer - Silent UI -->
+      <footer class="main-footer" role="contentinfo">
+        <div class="footer-content">
+          <p>
+            Made with <i class="fas fa-heart" aria-hidden="true"></i> for
+            curious minds
+          </p>
+          <p class="copyright">© 2024 Nature Explorers • Safe Learning Space</p>
+        </div>
+      </footer>
+
+      <!-- Audio Elements -->
+      <audio id="chimeSound" preload="auto" aria-hidden="true">
+        <source src="assets/sounds/chime.mp3" type="audio/mpeg" />
+      </audio>
+      <audio id="successSound" preload="auto" aria-hidden="true">
+        <source src="assets/sounds/success.mp3" type="audio/mpeg" />
+      </audio>
+
+      <!-- Screen reader only text -->
+      <div class="sr-only" aria-live="polite" id="ariaLiveRegion"></div>
+    </div>
+    <!-- End app-container -->
+
+    <script src="script.js"></script>
+  </body>
+</html>
